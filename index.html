@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -51,10 +50,9 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
-
 <body>
 <canvas id="particles"></canvas>
-<button id="soundToggle" class="sound-btn">🔇 Activar Aura</button>
+<button id="soundToggle" class="sound-btn">🔇 Enable Aura</button>
 <audio id="bgMusic" src="musica.m4a" loop preload="auto"></audio>
 
 <div class="card">
@@ -63,40 +61,40 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
   <p class="bio blur-in d1">EDITS · 4K QUALITY · EXCLUSIVE PRESETS</p>
 
   <div class="stats blur-in d2">
-    <div><div class="stat-num" id="followers">0</div><div class="stat-label">Seguidores</div></div>
+    <div><div class="stat-num" id="followers">0</div><div class="stat-label">Followers</div></div>
     <div><div class="stat-num" id="likes">0</div><div class="stat-label">Likes</div></div>
-    <div><div class="stat-num" id="videos">0</div><div class="stat-label">Vídeos</div></div>
+    <div><div class="stat-num" id="videos">0</div><div class="stat-label">Videos</div></div>
   </div>
 
   <div class="blur-in d3">
     <div class="store-head">
       <span class="store-title">⚡ Editing Store</span>
-      <div class="store-nav"><span>Desliza</span><button type="button" class="nav-arrow" id="prev">‹</button><button type="button" class="nav-arrow" id="next">›</button></div>
+      <div class="store-nav"><span>Swipe</span><button type="button" class="nav-arrow" id="prev">‹</button><button type="button" class="nav-arrow" id="next">›</button></div>
     </div>
 
     <div class="track" id="track">
       <div class="p-card feat">
         <span class="badge">🔥 Best Value · Full Bundle</span>
-        <div class="p-top"><div class="p-name">FULL QUALITY PACK (Topaz + CC)</div><div class="p-price">$6.99 </div></div>
-        <p class="p-desc">Mi calidad 4K completa: ajustes de 2 pasadas en Topaz Video AI + mi preset <b>adamclyyz_ BEST CC (.ffx)</b>.</p>
-        <div class="p-req">Requiere: Topaz Video AI, After Effects, Sapphire &amp; Magic Bullet Looks.</div>
-        <a id="buy-full" target="_blank" rel="noopener" class="buy-btn">Obtener Pack Completo →</a>
+        <div class="p-top"><div class="p-name">FULL QUALITY PACK (Topaz + CC)</div><div class="p-price">$6.99</div></div>
+        <p class="p-desc">My complete 4K quality workflow: 2-pass Topaz Video settings + my personal <b>adamclyyz_ BEST CC (.ffx)</b>.</p>
+        <div class="p-req">Requires: Topaz Video, After Effects, Sapphire &amp; Magic Bullet Looks.</div>
+        <a id="buy-full" target="_blank" rel="noopener" class="buy-btn">Get Full Bundle →</a>
       </div>
 
       <div class="p-card">
         <span class="badge">After Effects Preset</span>
-        <div class="p-top"><div class="p-name">adamclyyz_ BEST CC</div><div class="p-price">$4.99 </div></div>
-        <p class="p-desc">Mi corrección de color personal en archivo <b>.ffx</b> lista para arrastrar a tu capa de ajuste en After Effects.</p>
-        <div class="p-req">Requiere: After Effects + Boris FX Sapphire &amp; Magic Bullet Looks.</div>
-        <a id="buy-cc" target="_blank" rel="noopener" class="buy-btn">Descargar CC →</a>
+        <div class="p-top"><div class="p-name">adamclyyz_ BEST CC</div><div class="p-price">$4.99</div></div>
+        <p class="p-desc">My signature color correction preset in <b>.ffx</b> format ready to drag &amp; drop onto your adjustment layer.</p>
+        <div class="p-req">Requires: After Effects + Boris FX Sapphire &amp; Magic Bullet Looks.</div>
+        <a id="buy-cc" target="_blank" rel="noopener" class="buy-btn">Download CC →</a>
       </div>
 
       <div class="p-card">
         <span class="badge">4K 60fps Upscale</span>
-        <div class="p-top"><div class="p-name">ADAMCLYYZ_ Topaz 4K Settings</div><div class="p-price">$3.99 </div></div>
-        <p class="p-desc">Mis ajustes exactos de 2 pasadas en Topaz Video AI (Part 1 + Part 2) con capturas paso a paso e instrucciones.</p>
-        <div class="p-req">Requires: Topaz Video ( no external plugins needed).</div>
-        <a id="buy-topaz" target="_blank" rel="noopener" class="buy-btn">Descargar Topaz Settings →</a>
+        <div class="p-top"><div class="p-name">ADAMCLYYZ_ Topaz 4K Settings</div><div class="p-price">$3.99</div></div>
+        <p class="p-desc">My exact 2-pass Topaz Video settings (Part 1 + Part 2) with step-by-step screenshots and instructions.</p>
+        <div class="p-req">Requires: Topaz Video (no external plugins needed).</div>
+        <a id="buy-topaz" target="_blank" rel="noopener" class="buy-btn">Download Topaz Settings →</a>
       </div>
     </div>
 
@@ -104,13 +102,13 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
   </div>
 
   <div class="blur-in d4">
-    <a id="tiktok-btn" class="btn btn-primary">Seguir en TikTok</a>
-    <a id="copy-email" class="btn btn-secondary">Contacto / Promos</a>
-    <p class="note">Descarga digital instantánea vía Payhip · Archivos oficiales de @adamclyyz_</p>
+    <a id="tiktok-btn" class="btn btn-primary">Follow on TikTok</a>
+    <a id="copy-email" class="btn btn-secondary">Contact / Promos</a>
+    <p class="note">Instant digital download via Payhip · Official files by @adamclyyz_</p>
   </div>
 </div>
 
-<div id="toast" class="toast">Correo copiado al portapapeles</div>
+<div id="toast" class="toast">Email copied to clipboard</div>
 
 <script>
 const pBase=["https://pay","hip.com","/b/"].join("");
@@ -125,9 +123,9 @@ tr.addEventListener("scroll",()=>{const w=cs[0].offsetWidth+12,idx=Math.min(cs.l
 document.getElementById("prev").addEventListener("click",()=>tr.scrollBy({left:-(cs[0].offsetWidth+12),behavior:"smooth"}));
 document.getElementById("next").addEventListener("click",()=>tr.scrollBy({left:cs[0].offsetWidth+12,behavior:"smooth"}));
 function cnt(id,tg,dec,suf,sep){const el=document.getElementById(id);let s=0,inc=tg/70;const tm=setInterval(()=>{s+=inc;if(s>=tg){s=tg;clearInterval(tm)}let v=s.toFixed(dec);if(sep)v=v.replace(".",sep);el.textContent=v+suf},20)}
-cnt("followers",154.3,1,"K",".");cnt("likes",7.5,1,"M",".");cnt("videos",1.6,1,"K",",");
+cnt("followers",154.3,1,"K",".");cnt("likes",7.5,1,"M",".");cnt("videos",1.6,1,"K",".");
 const m=document.getElementById("bgMusic"),sb=document.getElementById("soundToggle");let pl=false;
-function tog(){if(!pl){m.play().then(()=>{pl=true;sb.textContent="🔊 Aura ON"}).catch(()=>{})}else{m.pause();pl=false;sb.textContent="🔇 Activar Aura"}}
+function tog(){if(!pl){m.play().then(()=>{pl=true;sb.textContent="🔊 Aura ON"}).catch(()=>{})}else{m.pause();pl=false;sb.textContent="🔇 Enable Aura"}}
 sb.addEventListener("click",e=>{e.stopPropagation();tog()});document.body.addEventListener("click",()=>{if(!pl)tog()},{once:true});
 const cv=document.getElementById("particles"),cx=cv.getContext("2d");
 function rsz(){cv.width=window.innerWidth;cv.height=window.innerHeight}rsz();window.addEventListener("resize",rsz);
