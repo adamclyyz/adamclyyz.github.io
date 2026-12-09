@@ -103,12 +103,12 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
 
   <div class="blur-in d4">
     <a id="tiktok-btn" class="btn btn-primary">Follow on TikTok</a>
-    <a id="copy-email" class="btn btn-secondary">Contact / Promos</a>
+    <a id="dm-btn" class="btn btn-secondary">DM for Promos / Collabs 💌</a>
     <p class="note">Instant digital download via Payhip · Official files by @adamclyyz_</p>
   </div>
 </div>
 
-<div id="toast" class="toast">Email copied to clipboard</div>
+
 
 <script>
 const pBase=["https://pay","hip.com","/b/"].join("");
@@ -117,7 +117,7 @@ document.getElementById("buy-cc").href=pBase+"v2Fqc";
 document.getElementById("buy-topaz").href=pBase+"PeFtD";
 const u=["https://www.","tiktok",".com/@","adamclyyz_"].join("");
 const tb=document.getElementById("tiktok-btn");tb.href=u;tb.target="_blank";
-document.getElementById("copy-email").addEventListener("click",e=>{e.preventDefault();navigator.clipboard.writeText("adamdahou2011@gmail.com");const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)});
+const db=document.getElementById("dm-btn");db.href=u;db.target="_blank";
 const tr=document.getElementById("track"),ds=document.querySelectorAll("#dots .dot"),cs=document.querySelectorAll(".p-card");
 tr.addEventListener("scroll",()=>{const w=cs[0].offsetWidth+12,idx=Math.min(cs.length-1,Math.max(0,Math.round(tr.scrollLeft/w)));ds.forEach((d,i)=>d.classList.toggle("active",i===idx))},{passive:true});
 document.getElementById("prev").addEventListener("click",()=>tr.scrollBy({left:-(cs[0].offsetWidth+12),behavior:"smooth"}));
