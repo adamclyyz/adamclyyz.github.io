@@ -17,7 +17,7 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 .avatar-ring{position:relative;width:136px;height:136px;margin:0 auto 14px;display:grid;place-items:center}
 .avatar-orbit{position:absolute;inset:-24px;width:184px;height:184px;pointer-events:none;overflow:visible}
 .avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;box-shadow:0 0 22px rgba(168,85,247,.35)}
-h1{font-family:'Montserrat',sans-serif;font-size:1.52rem;font-weight:900;letter-spacing:-.2px;color:#ffffff;text-shadow:0 0 2px rgba(255,255,255,.55),0 0 7px rgba(255,255,255,.45)}
+@keyframes fotoFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}h1{font-family:'Montserrat',sans-serif;font-size:1.52rem;font-weight:900;letter-spacing:-.2px;background:linear-gradient(90deg,#ffffff 0%,#00d2ff 25%,#c084fc 50%,#ff2a55 75%,#ffffff 100%);background-size:300% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,255,255,.35));animation:fotoFlow 4s
 .bio{color:#9ca3af;font-size:.82rem;margin:6px 0 20px;letter-spacing:.6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px;margin-bottom:22px}
 .stat-num{font-size:1.12rem;font-weight:800;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
