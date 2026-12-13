@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>@adamclyyz_</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radial-gradient(circle at 50% -10%,rgba(235,240,255,.24) 0%,transparent 55%),radial-gradient(circle at 50% 15%,rgba(168,85,247,.22) 0%,transparent 65%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:28px 16px 40px;position:relative}
@@ -16,11 +19,12 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 .card{position:relative;z-index:2;width:100%;max-width:420px;margin:0 auto;background:rgba(13,13,18,.84);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 20px 26px;text-align:center;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:blurFadeIn .8s ease forwards,cardGlow 4s infinite ease-in-out}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 25px rgba(255,255,255,.55),0 0 50px rgba(168,85,247,.45);border-color:rgba(255,255,255,.45);transform:scale(1)}50%{box-shadow:0 0 42px rgba(255,255,255,.95),0 0 80px rgba(168,85,247,.85);border-color:rgba(233,213,255,.95);transform:scale(1.03)}}
 @keyframes spinRing{to{transform:rotate(360deg)}}
-.avatar-ring{position:relative;width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 26px rgba(192,132,252,.45),0 0 45px rgba(56,189,248,.25)}
+.avatar-ring{position:relative;width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center}
 .avatar-ring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#ffffff,#38bdf8,#c084fc,transparent 65%,#ffffff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinRing 3.2s linear infinite}
 .avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1}
-h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px rgba(255,255,255,.75),0 0 40px rgba(192,132,252,.65)}
-.bio{color:#9ca3af;font-size:.84rem;margin:6px 0 20px;letter-spacing:.6px}
+@keyframes whiteGlow{0%,100%{text-shadow:0 0 8px #ffffff,0 0 18px rgba(255,255,255,.85),0 0 32px rgba(255,255,255,.55)}50%{text-shadow:0 0 12px #ffffff,0 0 28px #ffffff,0 0 48px rgba(255,255,255,.95)}}
+h1{font-family:'Syne',sans-serif;font-size:1.58rem;font-weight:800;letter-spacing:.3px;color:#ffffff;animation:blurFadeIn .85s cubic-bezier(.22,1,.36,1) .08s forwards,whiteGlow 2.4s ease-in-out 1s infinite}
+.bio{color:#9ca3af;font-size:.82rem;margin:6px 0 20px;letter-spacing:.6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px;margin-bottom:22px}
 .stat-num{font-size:1.12rem;font-weight:800;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
 .stat-label{font-size:.68rem;color:#8b8fa3;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
@@ -59,10 +63,9 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
 <audio id="bgMusic" src="musica.MP3" loop preload="auto"></audio>
 
 <div class="card">
- 
   <div class="avatar-ring">
-  <img src="foto.jpg" alt="@adamclyyz_" class="avatar">
-</div>
+    <img src="foto.jpg" alt="@adamclyyz_" class="avatar">
+  </div>
   <h1 class="blur-in d1">@adamclyyz_</h1>
   <p class="bio blur-in d1">EDITS · 4K QUALITY · EXCLUSIVE PRESETS</p>
 
@@ -82,7 +85,7 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
       <div class="p-card feat">
         <span class="badge">🔥 Best Value · Full Bundle</span>
         <div class="p-top"><div class="p-name">FULL QUALITY PACK (Topaz + CC)</div><div class="p-price">$6.99</div></div>
-        <p class="p-desc">My complete 4K quality workflow: Clean Proteus Topaz Video AI settings (60 FPS) + my personal <b>CRYSTAL PHANTOM CC (.ffx)</b>..</p>
+        <p class="p-desc">My complete 4K quality workflow: Clean Proteus Topaz Video AI settings (60 FPS) + my personal <b>CRYSTAL PHANTOM CC (.ffx)</b>.</p>
         <div class="p-req">Requires: Topaz Video, After Effects, Sapphire &amp; Magic Bullet Looks.</div>
         <a id="buy-full" target="_blank" rel="noopener" class="buy-btn">Get Full Bundle →</a>
       </div>
@@ -113,8 +116,6 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
     <p class="note">Instant digital download via Payhip · Official files by @adamclyyz_</p>
   </div>
 </div>
-
-
 
 <script>
 const pBase=["https://pay","hip.com","/b/"].join("");
