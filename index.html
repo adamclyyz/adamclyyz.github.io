@@ -15,11 +15,12 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 @keyframes cardGlow{0%,100%{box-shadow:0 25px 60px rgba(0,0,0,.95),0 0 35px rgba(255,255,255,.12),0 0 50px rgba(168,85,247,.14);border-color:rgba(255,255,255,.12)}50%{box-shadow:0 25px 60px rgba(0,0,0,.95),0 0 50px rgba(255,255,255,.25),0 0 70px rgba(168,85,247,.32);border-color:rgba(216,180,254,.45)}}
 .card{position:relative;z-index:2;width:100%;max-width:420px;margin:0 auto;background:rgba(13,13,18,.84);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 20px 26px;text-align:center;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:blurFadeIn .8s ease forwards,cardGlow 4s infinite ease-in-out}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 25px rgba(255,255,255,.55),0 0 50px rgba(168,85,247,.45);border-color:rgba(255,255,255,.45);transform:scale(1)}50%{box-shadow:0 0 42px rgba(255,255,255,.95),0 0 80px rgba(168,85,247,.85);border-color:rgba(233,213,255,.95);transform:scale(1.03)}}
-@keyframes orbitSlow{to{transform:rotate(360deg)}}
-@keyframes orbitFast{to{transform:rotate(-360deg)}}
-.avatar-ring{position:relative;width:136px;height:136px;margin:2px auto 14px;display:grid;place-items:center}
-.avatar-sparks{position:absolute;inset:-18px;width:172px;height:172px;pointer-events:none;z-index:2;overflow:visible}
-.avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 26px rgba(244,63,94,.6),0 0 46px rgba(168,85,247,.55)}
+@keyframes lensRotate{to{transform:rotate(360deg)}}
+@keyframes lensBreathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.avatar-ring{position:relative;width:118px;height:118px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center}
+.avatar-ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0%,rgba(244,63,94,.85) 14%,#ffffff 22%,rgba(168,85,247,.9) 32%,transparent 48%,transparent 65%,rgba(56,189,248,.8) 76%,#ffffff 82%,transparent 92%);filter:blur(7px);z-index:0;animation:lensRotate 4.5s linear infinite}
+.avatar-ring::after{content:"";position:absolute;inset:4px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,transparent 0%,rgba(244,63,94,.9) 15%,#ffffff 22%,rgba(168,85,247,.95) 30%,transparent 50%,rgba(56,189,248,.85) 78%,#ffffff 83%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none;animation:lensRotate 4.5s linear infinite}
+.avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;box-shadow:0 0 22px rgba(0,0,0,.95)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px;margin-bottom:22px}
 .stat-num{font-size:1.12rem;font-weight:800;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
 .stat-label{font-size:.68rem;color:#8b8fa3;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
@@ -61,23 +62,7 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
  
 <div class="avatar-ring">
   <img src="foto.jpg" alt="@adamclyyz_" class="avatar">
-  <svg class="avatar-sparks" viewBox="0 0 200 200">
-    <defs>
-      <filter id="sparkGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <g style="transform-origin:100px 100px;animation:orbitSlow 9s linear infinite" filter="url(#sparkGlow)">
-      <polygon points="100,8 102,15 109,17 102,19 100,26 98,19 91,17 98,15" fill="#ffffff"/>
-      <polygon points="183,100 185,105 190,107 185,109 183,114 181,109 176,107 181,105" fill="#f43f5e"/>
-      <polygon points="100,176 102,182 108,184 102,186 100,192 98,186 92,184 98,182" fill="#38bdf8"/>
-      <polygon points="17,100 19,105 24,107 19,109 17,114 15,109 10,107 15,105" fill="#c084fc"/>
-    </g>
-    <g style="transform-origin:100px 100px;animation:orbitFast 6s linear infinite" filter="url(#sparkGlow)">
-      <circle cx="158" cy="42" r="2.8" fill="#ffffff"/>
-      <circle cx="158" cy="158" r="2.4" fill="#f43f5e"/>
-      <circle cx="42" cy="158" r="2.8" fill="#38bdf8"/>
-      <circle cx="42" cy="42" r="2.4" fill="#c084fc"/>
-    </g>
-  </svg>
+ 
 </div>
 <h1 class="blur-in d1">@adamclyyz_</h1>
 <p class="bio blur-in d1">EDITS · 4K QUALITY · EXCLUSIVE PRESETS</p>
