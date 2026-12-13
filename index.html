@@ -15,7 +15,10 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 @keyframes cardGlow{0%,100%{box-shadow:0 25px 60px rgba(0,0,0,.95),0 0 35px rgba(255,255,255,.12),0 0 50px rgba(168,85,247,.14);border-color:rgba(255,255,255,.12)}50%{box-shadow:0 25px 60px rgba(0,0,0,.95),0 0 50px rgba(255,255,255,.25),0 0 70px rgba(168,85,247,.32);border-color:rgba(216,180,254,.45)}}
 .card{position:relative;z-index:2;width:100%;max-width:420px;margin:0 auto;background:rgba(13,13,18,.84);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 20px 26px;text-align:center;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:blurFadeIn .8s ease forwards,cardGlow 4s infinite ease-in-out}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 25px rgba(255,255,255,.55),0 0 50px rgba(168,85,247,.45);border-color:rgba(255,255,255,.45);transform:scale(1)}50%{box-shadow:0 0 42px rgba(255,255,255,.95),0 0 80px rgba(168,85,247,.85);border-color:rgba(233,213,255,.95);transform:scale(1.03)}}
-.avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.45);animation:pulseGlow 3s infinite ease-in-out;margin-bottom:14px}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.avatar-ring{position:relative;width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 26px rgba(192,132,252,.45),0 0 45px rgba(56,189,248,.25)}
+.avatar-ring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#ffffff,#38bdf8,#c084fc,transparent 65%,#ffffff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinRing 3.2s linear infinite}
+.avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1}
 h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px rgba(255,255,255,.75),0 0 40px rgba(192,132,252,.65)}
 .bio{color:#9ca3af;font-size:.84rem;margin:6px 0 20px;letter-spacing:.6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px;margin-bottom:22px}
@@ -56,6 +59,7 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
 <audio id="bgMusic" src="musica.MP3" loop preload="auto"></audio>
 
 <div class="card">
+ <div class="avatar-ring">
   <img src="foto.jpg" alt="@adamclyyz_" class="avatar">
   <h1 class="blur-in d1">@adamclyyz_</h1>
   <p class="bio blur-in d1">EDITS · 4K QUALITY · EXCLUSIVE PRESETS</p>
@@ -76,14 +80,14 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
       <div class="p-card feat">
         <span class="badge">🔥 Best Value · Full Bundle</span>
         <div class="p-top"><div class="p-name">FULL QUALITY PACK (Topaz + CC)</div><div class="p-price">$6.99</div></div>
-        <p class="p-desc">My complete 4K quality workflow: 2-pass Topaz Video settings + my personal <b>adamclyyz_ BEST CC (.ffx)</b>.</p>
+        <p class="p-desc">My complete 4K quality workflow: Clean Proteus Topaz Video AI settings (60 FPS) + my personal <b>CRYSTAL PHANTOM CC (.ffx)</b>..</p>
         <div class="p-req">Requires: Topaz Video, After Effects, Sapphire &amp; Magic Bullet Looks.</div>
         <a id="buy-full" target="_blank" rel="noopener" class="buy-btn">Get Full Bundle →</a>
       </div>
 
       <div class="p-card">
         <span class="badge">After Effects Preset</span>
-        <div class="p-top"><div class="p-name">adamclyyz_ BEST CC</div><div class="p-price">$4.99</div></div>
+        <div class="p-top"><div class="p-name">CRYSTAL PHANTOM CC/div><div class="p-price">$4.99</div></div>
         <p class="p-desc">My signature color correction preset in <b>.ffx</b> format ready to drag &amp; drop onto your adjustment layer.</p>
         <div class="p-req">Requires: After Effects + Boris FX Sapphire &amp; Magic Bullet Looks.</div>
         <a id="buy-cc" target="_blank" rel="noopener" class="buy-btn">Download CC →</a>
@@ -92,7 +96,7 @@ h1{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 22px r
       <div class="p-card">
         <span class="badge">4K 60fps Upscale</span>
         <div class="p-top"><div class="p-name">ADAMCLYYZ_ Topaz 4K Settings</div><div class="p-price">$3.99</div></div>
-        <p class="p-desc">My exact 2-pass Topaz Video settings (Part 1 + Part 2) with step-by-step screenshots and instructions.</p>
+        <p class="p-desc">My personal clean 4K 60fps Topaz Video AI settings (Proteus Manual) with step-by-step screenshots and instructions.</p>
         <div class="p-req">Requires: Topaz Video (no external plugins needed).</div>
         <a id="buy-topaz" target="_blank" rel="noopener" class="buy-btn">Download Topaz Settings →</a>
       </div>
