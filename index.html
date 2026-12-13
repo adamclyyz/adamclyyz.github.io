@@ -15,13 +15,11 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 @keyframes cardGlow{0%,100%{box-shadow:0 25px 60px rgba(0,0,0,.95),0 0 35px rgba(255,255,255,.12),0 0 50px rgba(168,85,247,.14);border-color:rgba(255,255,255,.12)}50%{box-shadow:0 25px 60px rgba(0,0,0,.95),0 0 50px rgba(255,255,255,.25),0 0 70px rgba(168,85,247,.32);border-color:rgba(216,180,254,.45)}}
 .card{position:relative;z-index:2;width:100%;max-width:420px;margin:0 auto;background:rgba(13,13,18,.84);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 20px 26px;text-align:center;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:blurFadeIn .8s ease forwards,cardGlow 4s infinite ease-in-out}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 25px rgba(255,255,255,.55),0 0 50px rgba(168,85,247,.45);border-color:rgba(255,255,255,.45);transform:scale(1)}50%{box-shadow:0 0 42px rgba(255,255,255,.95),0 0 80px rgba(168,85,247,.85);border-color:rgba(233,213,255,.95);transform:scale(1.03)}}
-@keyframes auraPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
-@keyframes starTwinkle{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
-.avatar-ring{position:relative;width:130px;height:130px;margin:4px auto 14px;display:grid;place-items:center}
-.avatar-ring::before{content:"";position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,72,.5) 40%,rgba(168,85,247,.55) 62%,rgba(56,189,248,.35) 74%,transparent 80%);filter:blur(11px);z-index:0;animation:auraPulse 3.2s ease-in-out infinite}
-.avatar-planet{position:absolute;inset:-28px;width:186px;height:186px;pointer-events:none;overflow:visible}
-.avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;border:1.5px solid rgba(216,180,254,.75);box-shadow:0 0 24px rgba(192,132,252,.65),0 0 42px rgba(225,29,72,.45)}
-.bio{color:#9ca3af;font-size:.84rem;margin:6px 0 20px;letter-spacing:.6px}
+@keyframes orbitSlow{to{transform:rotate(360deg)}}
+@keyframes orbitFast{to{transform:rotate(-360deg)}}
+.avatar-ring{position:relative;width:136px;height:136px;margin:2px auto 14px;display:grid;place-items:center}
+.avatar-sparks{position:absolute;inset:-18px;width:172px;height:172px;pointer-events:none;z-index:2;overflow:visible}
+.avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 26px rgba(244,63,94,.6),0 0 46px rgba(168,85,247,.55)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px;margin-bottom:22px}
 .stat-num{font-size:1.12rem;font-weight:800;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
 .stat-label{font-size:.68rem;color:#8b8fa3;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
@@ -62,37 +60,28 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 <div class="card">
  
 <div class="avatar-ring">
-  <svg class="avatar-planet" style="z-index:0" viewBox="0 0 220 220">
-    <defs>
-      <linearGradient id="adamBack" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.95"/>
-        <stop offset="50%" stop-color="#a855f7" stop-opacity="0.9"/>
-        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      </linearGradient>
-      <filter id="adamAura"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <g transform="rotate(-20 110 110)">
-      <path d="M 14 110 A 96 28 0 0 1 206 110" fill="none" stroke="url(#adamBack)" stroke-width="3.5" stroke-linecap="round" filter="url(#adamAura)"/>
-    </g>
-  </svg>
   <img src="foto.jpg" alt="@adamclyyz_" class="avatar">
-  <svg class="avatar-planet" style="z-index:2" viewBox="0 0 220 220">
+  <svg class="avatar-sparks" viewBox="0 0 200 200">
     <defs>
-      <linearGradient id="adamFront" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.95"/>
-        <stop offset="48%" stop-color="#ffffff" stop-opacity="0.98"/>
-        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      </linearGradient>
+      <filter id="sparkGlow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <g transform="rotate(-20 110 110)">
-      <path d="M 206 110 A 96 28 0 0 1 14 110" fill="none" stroke="url(#adamFront)" stroke-width="2.4" stroke-linecap="round" filter="url(#adamAura)"/>
-      <polygon points="14,103 16,109 23,110 16,111 14,117 12,111 5,110 12,109" fill="#ffffff" filter="url(#adamAura)"/>
-      <polygon points="206,104 208,109 214,110 208,111 206,116 204,111 198,110 204,109" fill="#38bdf8" filter="url(#adamAura)"/>
+    <g style="transform-origin:100px 100px;animation:orbitSlow 9s linear infinite" filter="url(#sparkGlow)">
+      <polygon points="100,8 102,15 109,17 102,19 100,26 98,19 91,17 98,15" fill="#ffffff"/>
+      <polygon points="183,100 185,105 190,107 185,109 183,114 181,109 176,107 181,105" fill="#f43f5e"/>
+      <polygon points="100,176 102,182 108,184 102,186 100,192 98,186 92,184 98,182" fill="#38bdf8"/>
+      <polygon points="17,100 19,105 24,107 19,109 17,114 15,109 10,107 15,105" fill="#c084fc"/>
+    </g>
+    <g style="transform-origin:100px 100px;animation:orbitFast 6s linear infinite" filter="url(#sparkGlow)">
+      <circle cx="158" cy="42" r="2.8" fill="#ffffff"/>
+      <circle cx="158" cy="158" r="2.4" fill="#f43f5e"/>
+      <circle cx="42" cy="158" r="2.8" fill="#38bdf8"/>
+      <circle cx="42" cy="42" r="2.4" fill="#c084fc"/>
     </g>
   </svg>
 </div>
-  <h1 class="blur-in d1">@adamclyyz_</h1>
-  <p class="bio blur-in d1">EDITS · 4K QUALITY · EXCLUSIVE PRESETS</p>
+<h1 class="blur-in d1">@adamclyyz_</h1>
+<p class="bio blur-in d1">EDITS · 4K QUALITY · EXCLUSIVE PRESETS</p>
+    
 
   <div class="stats blur-in d2">
     <div><div class="stat-num" id="followers">0</div><div class="stat-label">Followers</div></div>
