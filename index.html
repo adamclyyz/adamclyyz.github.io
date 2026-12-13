@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>@adamclyyz_</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
+
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radial-gradient(circle at 50% -10%,rgba(235,240,255,.24) 0%,transparent 55%),radial-gradient(circle at 50% 15%,rgba(168,85,247,.22) 0%,transparent 65%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:28px 16px 40px;position:relative}
 #particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -22,18 +20,8 @@ html,body{width:100%;overflow-x:hidden;background:#050508;background-image:radia
 .avatar-ring{position:relative;width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center}
 .avatar-ring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#ffffff,#38bdf8,#c084fc,transparent 65%,#ffffff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinRing 3.2s linear infinite}
 .avatar{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1}
-@keyframes megaWhiteGlow{
-  0%,100%{
-    text-shadow:0 0 8px #ffffff,0 0 20px #ffffff,0 0 38px rgba(255,255,255,.85);
-    filter:drop-shadow(0 0 10px rgba(255,255,255,.75))
-  }
-  50%{
-    text-shadow:0 0 12px #ffffff,0 0 28px #ffffff,0 0 52px #ffffff,0 0 80px rgba(255,255,255,.95);
-    filter:drop-shadow(0 0 20px #ffffff)
-  }
-}
-h1{font-family:'Orbitron',sans-serif;font-size:1.38rem;font-weight:900;letter-spacing:1.2px;color:#ffffff;animation:blurFadeIn .85s cubic-bezier(.22,1,.36,1) .08s forwards,megaWhiteGlow 2.2s ease-in-out 1s infinite}
-.bio{color:#9ca3af;font-size:.82rem;margin:8px 0 20px;letter-spacing:.6px}
+h1{font-family:'Montserrat',sans-serif;font-size:1.52rem;font-weight:900;letter-spacing:-.2px;color:#ffffff;text-shadow:0 0 4px #ffffff,0 0 10px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.75),0 0 38px rgba(255,255,255,.45)}
+.bio{color:#9ca3af;font-size:.82rem;margin:6px 0 20px;letter-spacing:.6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 8px;margin-bottom:22px}
 .stat-num{font-size:1.12rem;font-weight:800;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.45)}
 .stat-label{font-size:.68rem;color:#8b8fa3;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
@@ -148,6 +136,7 @@ function rsz(){cv.width=window.innerWidth;cv.height=window.innerHeight}rsz();win
 const pts=Array.from({length:42},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.9+.5,s:Math.random()*.65+.2,v:Math.random()>.55}));
 function drw(){cx.clearRect(0,0,cv.width,cv.height);pts.forEach(d=>{cx.beginPath();cx.arc(d.x,d.y,d.r,0,Math.PI*2);cx.fillStyle=d.v?"rgba(192,132,252,.55)":"rgba(255,255,255,.45)";cx.fill();d.y-=d.s;if(d.y<0){d.y=cv.height;d.x=Math.random()*cv.width}});requestAnimationFrame(drw)}
 drw();
+  const f=document.createElement("link");f.rel="stylesheet";f.href="https://"+["fonts","googleapis","com"].join(".")+"/css2?family=Montserrat:wght@900&display=swap";document.head.appendChild(f);
 </script>
 </body>
 </html>
